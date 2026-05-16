@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INTO THE VOID — Photo Gallery</title>
+<link rel="stylesheet" href="../css/gallery.css"/>
+</head>
+<body>
+<a href="../Index.html" style="position:fixed; top:20px; left:20px; z-index:9999; color:white; text-decoration:none; font-family:'Bebas Neue',sans-serif; font-size:1.5rem; letter-spacing:0.1em; mix-blend-mode:difference; cursor:pointer;">&#8592; HOME</a>
+
+<div id="cursor"></div>
+<div id="stars"></div>
+
+<div id="progress">
+  <div class="progress-dot active"></div>
+  <div class="progress-dot"></div>
+  <div class="progress-dot"></div>
+  <div class="progress-dot"></div>
+  <div class="progress-dot"></div>
+  <div class="progress-dot"></div>
+  <div class="progress-dot"></div>
+  <div class="progress-dot"></div>
+</div>
+
+<!-- Hero -->
+<section id="hero">
+  <h1 class="hero-title">
+    INTO<br>
+    <span>THE</span><br>
+    VOID
+  </h1>
+  <p class="hero-sub">Scroll to enter the gallery</p>
+  <div class="scroll-hint">SCROLL DOWN</div>
+</section>
+
+<!-- Tunnel Gallery -->
+<section id="tunnel-section">
+  <div id="tunnel-sticky">
+    <div id="tunnel-bg"></div>
+
+    <!-- Atmospheric rings -->
+    <div id="rings-container"></div>
+
+    <!-- 3D Scene -->
+    <div id="scene"></div>
+
+    <!-- Vignette fog -->
+    <div id="fog"></div>
+
+    <!-- Center glow dot -->
+    <div style="
+      position:absolute; top:50%; left:50%;
+      width:4px; height:4px;
+      background: var(--accent);
+      border-radius:50%;
+      transform: translate(-50%,-50%);
+      box-shadow: 0 0 60px 20px rgba(232,255,0,0.3);
+      z-index:20;
+    "></div>
+  </div>
+</section>
+
+<!-- End -->
+<section id="end-section">
+  <h2 class="end-title">YOU REACHED<br><span>THE END</span></h2>
+</section>
+
+<script src="../js/gallery.js"></script>
+</body>
+</html>
