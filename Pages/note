@@ -1,0 +1,32 @@
+
+Username or email login
+Show/hide password toggle
+"Keep me signed in" option (localStorage vs sessionStorage)
+Inline error message with shake animation on invalid credentials
+Automatic redirect to Dashboard.html when already signed in
+Auth helper: Created js/portal-auth.js to handle login, logout, session guard, password updates, and adding/removing team accounts.
+Internal Operations Dashboard: Built Pages/Dashboard.html and js/dashboard.js with:
+Overview — live KPIs, quick actions, priority open tasks, and recent activity feed
+Quotations — synced directly with your existing lizz_technologies_quotation.html builder (lizz_quotation_items_v1 / lizz_quotation_meta_v1, reading unitPrice and qty), plus a register to track status (Draft → Sent → Approved → Paid)
+Tasks & Ops — add, filter (All / Todo / In Progress / Done), advance status, and delete tasks
+Projects & Roadmap — track Phase 1–4 milestones with interactive progress sliders and add/remove controls
+Clients & Leads — directory pre-seeded with RPF Training Centre
+Internal Notes — quick scratchpad for meeting notes, checklists, and specs
+Team & Access — change your password; Owners can also add or remove Owner/Developer accounts
+Settings — company profile editor, JSON backup export/import, and demo data reset
+Default login credentials
+......................................................
+
+Role	    Username	Email	        Password
+
+Owner   	owner	  owner@lizztech.in	Lizz@2026
+Developer	dev	     dev@lizztech.in	Dev@2026
+
+.......................................................
+You can change these passwords anytime from Team & Access inside the dashboard.
+
+Verification
+Checked syntax with node --check on js/index.js, js/portal-auth.js, and js/dashboard.js (all exited with 0).
+Verified all getElementById references and relative file paths across index.html, Pages/Login.html, and Pages/Dashboard.html (no missing IDs or files).
+Fixed the quotation total calculation in js/dashboard.js to read unitPrice matching lizz_technologies_quotation.html.
+Not yet visually click-tested in a live browser.
