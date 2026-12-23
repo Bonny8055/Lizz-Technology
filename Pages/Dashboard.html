@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LIZZ Operations Hub — Internal Dashboard</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="../css/portal.css" />
+</head>
+
+<body>
+  <!-- Ambient Background -->
+  <div class="portal-bg" aria-hidden="true">
+    <div class="portal-orb portal-orb-1"></div>
+    <div class="portal-orb portal-orb-2"></div>
+    <div class="portal-grid-overlay"></div>
+  </div>
+
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <div class="dash-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Operations Navigation">
+      <div class="sidebar-brand">
+        <div>
+          <div class="sidebar-logo">LIZZ</div>
+          <span class="sidebar-logo-sub">Operations Hub</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-group-label">Workspace</div>
+        <button class="side-link active" data-tab="overview">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+          </svg>
+          Overview
+        </button>
+
+        <button class="side-link" data-tab="quotations">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="8" y1="13" x2="16" y2="13"></line>
+            <line x1="8" y1="17" x2="13" y2="17"></line>
+          </svg>
+          Quotations
+          <span class="side-count" id="navQuoteCount">0</span>
+        </button>
+
+        <button class="side-link" data-tab="tasks">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 11 12 14 22 4"></polyline>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+          </svg>
+          Tasks &amp; Ops
+          <span class="side-count" id="navTaskCount">0</span>
+        </button>
+
+        <button class="side-link" data-tab="projects">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+            <polyline points="2 17 12 22 22 17"></polyline>
+            <polyline points="2 12 12 17 22 12"></polyline>
+          </svg>
+          Projects &amp; Roadmap
+        </button>
+
+        <button class="side-link" data-tab="clients">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+          Clients &amp; Leads
+        </button>
+
+        <button class="side-link" data-tab="notes">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 20h9"></path>
+            <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+          </svg>
+          Internal Notes
+        </button>
+
+        <div class="nav-group-label">Admin</div>
+        <button class="side-link" data-tab="team">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          </svg>
+          Team &amp; Access
+        </button>
+
+        <button class="side-link" data-tab="settings">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          Settings
+        </button>
+
+        <div class="nav-group-label">External Tools</div>
+        <a class="side-link" href="lizz_technologies_quotation.html">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <line x1="10" y1="14" x2="21" y2="3"></line>
+          </svg>
+          Quotation Builder
+        </a>
+        <a class="side-link" href="Gallery.html">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+            <circle cx="8.5" cy="8.5" r="1.5"></circle>
+            <polyline points="21 15 16 10 5 21"></polyline>
+          </svg>
+          Journey Gallery
+        </a>
+        <a class="side-link" href="../index.html">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+          </svg>
+          Public Website
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-chip">
+          <div class="user-avatar" id="userAvatar">L</div>
+          <div class="user-info">
+            <div class="user-name" id="userName">User</div>
+            <div class="user-role" id="userRole">Owner</div>
+          </div>
+        </div>
+        <button class="btn btn-secondary btn-sm" id="logoutBtn" style="width:100%;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+            <polyline points="16 17 21 12 16 7"></polyline>
+            <line x1="21" y1="12" x2="9" y2="12"></line>
+          </svg>
+          Sign Out
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="dash-main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+          <div>
+            <h1 class="topbar-title" id="topbarTitle">Overview</h1>
+            <div class="topbar-sub" id="topbarSub">LIZZ Technologies — Internal Command Center</div>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <a href="lizz_technologies_quotation.html" class="btn btn-primary btn-sm">
+            + Open Quotation Tool
+          </a>
+        </div>
+      </header>
+
+      <main class="dash-content">
+        <!-- 1. OVERVIEW -->
+        <section class="tab-panel active" id="tab-overview">
+          <div class="stats-row">
+            <div class="stat-card">
+              <div class="stat-card-top">
+                <span class="stat-card-label">Live Draft Quote</span>
+                <span class="stat-icon cyan">₹</span>
+              </div>
+              <div class="stat-value" id="statLiveQuoteTotal">₹ 0</div>
+              <div class="stat-meta" id="statLiveQuoteMeta">0 items in builder</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-top">
+                <span class="stat-card-label">Tracked Quotes</span>
+                <span class="stat-icon">Q</span>
+              </div>
+              <div class="stat-value" id="statQuoteCount">0</div>
+              <div class="stat-meta" id="statQuotePipeline">₹ 0 registered value</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-top">
+                <span class="stat-card-label">Open Tasks</span>
+                <span class="stat-icon orange">T</span>
+              </div>
+              <div class="stat-value" id="statOpenTasks">0</div>
+              <div class="stat-meta" id="statDoneTasks">0 completed</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-top">
+                <span class="stat-card-label">Clients &amp; Team</span>
+                <span class="stat-icon green">C</span>
+              </div>
+              <div class="stat-value" id="statClientsTeam">0 / 0</div>
+              <div class="stat-meta">Clients / active portal users</div>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-header">
+              <div>
+                <div class="panel-title">Quick Operations</div>
+                <div class="panel-sub">Jump straight into daily LIZZ workflows</div>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="quick-grid">
+                <a class="quick-card" href="lizz_technologies_quotation.html">
+                  <strong>Quotation Builder</strong>
+                  <span>Build, edit &amp; export A4 PDF quotes</span>
+                </a>
+                <button class="quick-card" data-jump="tasks">
+                  <strong>Manage Tasks</strong>
+                  <span>Track robotics, VR &amp; AI sprints</span>
+                </button>
+                <button class="quick-card" data-jump="clients">
+                  <strong>Clients &amp; Leads</strong>
+                  <span>View partners, investors &amp; RPF</span>
+                </button>
+                <button class="quick-card" data-jump="notes">
+                  <strong>Internal Notes</strong>
+                  <span>Write meeting minutes &amp; specs</span>
+                </button>
+                <button class="quick-card" data-jump="team">
+                  <strong>Team &amp; Access</strong>
+                  <span>Manage accounts &amp; passwords</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-grid-2">
+            <div class="panel-card">
+              <div class="panel-header">
+                <div class="panel-title">Priority Open Tasks</div>
+                <button class="btn btn-secondary btn-sm" data-jump="tasks">View All</button>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Task</th>
+                      <th>Area</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="overviewTasksBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="panel-card">
+              <div class="panel-header">
+                <div class="panel-title">Recent Activity</div>
+              </div>
+              <div class="panel-body">
+                <div class="activity-list" id="activityList"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. QUOTATIONS -->
+        <section class="tab-panel" id="tab-quotations">
+          <div class="quote-live-box">
+            <div>
+              <div style="font-size:0.72rem; text-transform:uppercase; letter-spacing:0.12em; color:var(--accent2); font-weight:700;">
+                Synced with Quotation Builder
+              </div>
+              <div style="font-size:1.15rem; font-weight:700; margin-top:0.2rem;" id="liveQuoteHeading">
+                No active draft detected
+              </div>
+              <div style="font-size:0.84rem; color:var(--muted); margin-top:0.15rem;" id="liveQuoteDetails">
+                Open the Quotation Builder to create or print an official LIZZ estimate.
+              </div>
+            </div>
+            <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+              <button class="btn btn-secondary btn-sm" id="syncQuoteToRegisterBtn">Save Draft to Register</button>
+              <a href="lizz_technologies_quotation.html" class="btn btn-primary btn-sm">Launch Quotation Builder →</a>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-header">
+              <div>
+                <div class="panel-title">Add Quotation Record</div>
+                <div class="panel-sub">Track estimates sent to clients &amp; their approval status</div>
+              </div>
+            </div>
+            <div class="panel-body">
+              <form id="quoteForm" class="form-grid" autocomplete="off">
+                <div class="field">
+                  <label for="qNo">Quotation No</label>
+                  <input id="qNo" class="field-input" placeholder="lizz/2026/004" required />
+                </div>
+                <div class="field">
+                  <label for="qClient">Client</label>
+                  <input id="qClient" class="field-input" placeholder="Organization / Client name" required />
+                </div>
+                <div class="field">
+                  <label for="qTitle">Title / Scope</label>
+                  <input id="qTitle" class="field-input" placeholder="e.g., Virtualab Setup" required />
+                </div>
+                <div class="field">
+                  <label for="qAmount">Amount (₹)</label>
+                  <input id="qAmount" class="field-input" type="number" min="0" step="any" placeholder="0" required />
+                </div>
+                <div class="field">
+                  <label for="qStatus">Status</label>
+                  <select id="qStatus" class="field-select">
+                    <option value="Draft">Draft</option>
+                    <option value="Sent">Sent</option>
+                    <option value="Approved">Approved</option>
+                    <option value="Paid">Paid</option>
+                  </select>
+                </div>
+                <div class="field" style="justify-content:flex-end;">
+                  <button type="submit" class="btn btn-primary">Add Record</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-header">
+              <div class="panel-title">Quotation Register</div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Quote No</th>
+                    <th>Client</th>
+                    <th>Title</th>
+                    <th>Amount</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="quotesTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. TASKS & OPS -->
+        <section class="tab-panel" id="tab-tasks">
+          <div class="panel-card">
+            <div class="panel-header">
+              <div class="panel-title">Create Task</div>
+            </div>
+            <div class="panel-body">
+              <form id="taskForm" class="form-grid" autocomplete="off">
+                <div class="field" style="grid-column: span 2;">
+                  <label for="tTitle">Task Title</label>
+                  <input id="tTitle" class="field-input" placeholder="e.g., Test robot telemetry bridge with VR client" required />
+                </div>
+                <div class="field">
+                  <label for="tArea">Department / Area</label>
+                  <select id="tArea" class="field-select">
+                    <option value="AI Agents">AI Agents</option>
+                    <option value="Robotics">Robotics</option>
+                    <option value="VR Simulations">VR Simulations</option>
+                    <option value="Operations">Operations</option>
+                    <option value="Sales & Quotes">Sales &amp; Quotes</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="tPriority">Priority</label>
+                  <select id="tPriority" class="field-select">
+                    <option value="High">High</option>
+                    <option value="Medium" selected>Medium</option>
+                    <option value="Low">Low</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="tOwner">Assignee</label>
+                  <input id="tOwner" class="field-input" placeholder="Owner / Dev name" />
+                </div>
+                <div class="field" style="justify-content:flex-end;">
+                  <button type="submit" class="btn btn-primary">Add Task</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div class="toolbar">
+            <div class="filter-pills" id="taskFilters">
+              <button class="pill active" data-filter="All">All</button>
+              <button class="pill" data-filter="Todo">Todo</button>
+              <button class="pill" data-filter="In Progress">In Progress</button>
+              <button class="pill" data-filter="Done">Done</button>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Task</th>
+                    <th>Area</th>
+                    <th>Assignee</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="tasksTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. PROJECTS & ROADMAP -->
+        <section class="tab-panel" id="tab-projects">
+          <div class="panel-card">
+            <div class="panel-header">
+              <div class="panel-title">Add Project / Milestone</div>
+            </div>
+            <div class="panel-body">
+              <form id="projectForm" class="form-grid" autocomplete="off">
+                <div class="field">
+                  <label for="pName">Project Name</label>
+                  <input id="pName" class="field-input" placeholder="e.g., Portal Beta v0.1" required />
+                </div>
+                <div class="field">
+                  <label for="pPhase">Phase / Target</label>
+                  <input id="pPhase" class="field-input" placeholder="e.g., Phase 2 · 2026" required />
+                </div>
+                <div class="field">
+                  <label for="pStatus">Status</label>
+                  <select id="pStatus" class="field-select">
+                    <option value="In Progress">In Progress</option>
+                    <option value="Coming Soon">Coming Soon</option>
+                    <option value="Planned">Planned</option>
+                    <option value="Completed">Completed</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="pDesc">Description</label>
+                  <input id="pDesc" class="field-input" placeholder="Short summary of deliverable" />
+                </div>
+                <div class="field" style="justify-content:flex-end;">
+                  <button type="submit" class="btn btn-primary">Add Project</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div class="project-grid" id="projectsGrid"></div>
+        </section>
+
+        <!-- 5. CLIENTS & LEADS -->
+        <section class="tab-panel" id="tab-clients">
+          <div class="panel-card">
+            <div class="panel-header">
+              <div class="panel-title">Add Client / Partner / Lead</div>
+            </div>
+            <div class="panel-body">
+              <form id="clientForm" class="form-grid" autocomplete="off">
+                <div class="field">
+                  <label for="cName">Name / Organization</label>
+                  <input id="cName" class="field-input" placeholder="Organization name" required />
+                </div>
+                <div class="field">
+                  <label for="cType">Type</label>
+                  <select id="cType" class="field-select">
+                    <option value="Client">Client</option>
+                    <option value="Partner">Partner</option>
+                    <option value="Investor">Investor</option>
+                    <option value="Lead">Lead</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="cContact">Contact / Phone / Email</label>
+                  <input id="cContact" class="field-input" placeholder="Contact details" />
+                </div>
+                <div class="field">
+                  <label for="cStage">Stage</label>
+                  <select id="cStage" class="field-select">
+                    <option value="Active">Active</option>
+                    <option value="Proposal Sent">Proposal Sent</option>
+                    <option value="Follow Up">Follow Up</option>
+                    <option value="New">New</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="cNotes">Notes</label>
+                  <input id="cNotes" class="field-input" placeholder="Location or quick note" />
+                </div>
+                <div class="field" style="justify-content:flex-end;">
+                  <button type="submit" class="btn btn-primary">Add Entry</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Organization</th>
+                    <th>Type</th>
+                    <th>Contact</th>
+                    <th>Stage</th>
+                    <th>Notes</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="clientsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. INTERNAL NOTES -->
+        <section class="tab-panel" id="tab-notes">
+          <div class="panel-card">
+            <div class="panel-header">
+              <div class="panel-title">New Internal Note</div>
+            </div>
+            <div class="panel-body">
+              <form id="noteForm" autocomplete="off" style="display:flex; flex-direction:column; gap:0.85rem;">
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="nTitle">Title</label>
+                    <input id="nTitle" class="field-input" placeholder="Meeting notes, vendor price, checklist..." required />
+                  </div>
+                  <div class="field">
+                    <label for="nTag">Tag</label>
+                    <select id="nTag" class="field-select">
+                      <option value="General">General</option>
+                      <option value="Engineering">Engineering</option>
+                      <option value="Finance">Finance</option>
+                      <option value="Client">Client</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="nBody">Content</label>
+                  <textarea id="nBody" rows="3" class="field-textarea" placeholder="Write details here..." required></textarea>
+                </div>
+                <div>
+                  <button type="submit" class="btn btn-primary">Save Note</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div class="notes-grid" id="notesGrid"></div>
+        </section>
+
+        <!-- 7. TEAM & ACCESS -->
+        <section class="tab-panel" id="tab-team">
+          <div class="panel-grid-2">
+            <div class="panel-card">
+              <div class="panel-header">
+                <div class="panel-title">Change My Password</div>
+              </div>
+              <div class="panel-body">
+                <form id="changePwForm" style="display:flex; flex-direction:column; gap:0.85rem;">
+                  <div class="field">
+                    <label for="newPw">New Password</label>
+                    <input id="newPw" class="field-input" type="password" minlength="4" placeholder="Minimum 4 characters" required />
+                  </div>
+                  <div class="field">
+                    <label for="confirmPw">Confirm Password</label>
+                    <input id="confirmPw" class="field-input" type="password" minlength="4" placeholder="Repeat new password" required />
+                  </div>
+                  <div>
+                    <button type="submit" class="btn btn-primary">Update Password</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <div class="panel-card" id="addUserCard">
+              <div class="panel-header">
+                <div>
+                  <div class="panel-title">Add Portal Member</div>
+                  <div class="panel-sub">Owners can add or remove developer/owner accounts</div>
+                </div>
+              </div>
+              <div class="panel-body">
+                <form id="addUserForm" class="form-grid" autocomplete="off">
+                  <div class="field">
+                    <label for="uName">Full Name</label>
+                    <input id="uName" class="field-input" placeholder="e.g., Arjun Rao" required />
+                  </div>
+                  <div class="field">
+                    <label for="uUsername">Username</label>
+                    <input id="uUsername" class="field-input" placeholder="e.g., arjun" required />
+                  </div>
+                  <div class="field">
+                    <label for="uEmail">Email</label>
+                    <input id="uEmail" class="field-input" type="email" placeholder="arjun@lizztech.in" required />
+                  </div>
+                  <div class="field">
+                    <label for="uPassword">Password</label>
+                    <input id="uPassword" class="field-input" type="text" placeholder="Min 4 chars" required />
+                  </div>
+                  <div class="field">
+                    <label for="uRole">Role</label>
+                    <select id="uRole" class="field-select">
+                      <option value="Developer">Developer</option>
+                      <option value="Owner">Owner</option>
+                    </select>
+                  </div>
+                  <div class="field" style="justify-content:flex-end;">
+                    <button type="submit" class="btn btn-primary">Add Account</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-header">
+              <div class="panel-title">Active Accounts</div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Created</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="teamTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8. SETTINGS -->
+        <section class="tab-panel" id="tab-settings">
+          <div class="callout" style="margin-bottom:1.2rem;">
+            <div>
+              <strong>Security Note:</strong> Because this website is currently static HTML/CSS/JS, login accounts and
+              operations data are stored in your browser's <code>localStorage</code>. For real production security across
+              devices and teammates, connect this portal to a backend auth/database service (e.g., Supabase, Firebase, or
+              Node.js API).
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-header">
+              <div class="panel-title">Company Profile</div>
+            </div>
+            <div class="panel-body">
+              <form id="companyForm" class="form-grid" autocomplete="off">
+                <div class="field">
+                  <label for="coName">Company Name</label>
+                  <input id="coName" class="field-input" />
+                </div>
+                <div class="field">
+                  <label for="coReg">Registration No</label>
+                  <input id="coReg" class="field-input" />
+                </div>
+                <div class="field">
+                  <label for="coProprietor">Proprietor / Owner</label>
+                  <input id="coProprietor" class="field-input" />
+                </div>
+                <div class="field">
+                  <label for="coPhone">Phone / WhatsApp</label>
+                  <input id="coPhone" class="field-input" />
+                </div>
+                <div class="field" style="grid-column: span 2;">
+                  <label for="coAddress">Address</label>
+                  <input id="coAddress" class="field-input" />
+                </div>
+                <div class="field" style="justify-content:flex-end;">
+                  <button type="submit" class="btn btn-primary">Save Profile</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-header">
+              <div class="panel-title">Backup &amp; Data Controls</div>
+            </div>
+            <div class="panel-body" style="display:flex; gap:0.75rem; flex-wrap:wrap; align-items:center;">
+              <button class="btn btn-secondary" id="exportDataBtn">Export Workspace JSON</button>
+              <label class="btn btn-secondary" style="cursor:pointer;">
+                Import Backup JSON
+                <input type="file" id="importDataInput" accept="application/json" style="display:none;" />
+              </label>
+              <button class="btn btn-danger" id="resetDataBtn">Reset Demo Data</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../js/portal-auth.js"></script>
+  <script src="../js/dashboard.js"></script>
+</body>
+
+</html>

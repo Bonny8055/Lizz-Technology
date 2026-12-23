@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quotation - LIZZ Technologies (lizz/2026/001)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Oswald for the bold stacked wordmark -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Oswald:wght@600;700&display=swap"
+    rel="stylesheet" />
+
+  <style>
+    /* =========================================
+       Base Typography & Screen Preview Styling
+       ========================================= */
+    :root {
+      --brand-indigo: #1e0a3c;
+      --brand-purple: #3b0764;
+      --brand-violet: #6d28d9;
+      --brand-magenta: #a21caf;
+      --brand-pink: #e879f9;
+      --brand-orange: #ea580c;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at top center, #1f1635 0%, #0d0a14 100%);
+      color: #1e1b4b;
+      margin: 0;
+      padding: 20px 16px 64px;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Two-column Workspace (Quotation Preview Left + Add Product Panel Right) */
+    .workspace {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    @media (min-width: 1024px) {
+      .workspace {
+        flex-direction: row;
+        align-items: flex-start;
+      }
+
+      .preview-pane {
+        flex: 1 1 auto;
+        min-width: 0;
+      }
+
+      .editor-pane {
+        flex: 0 0 380px;
+        position: sticky;
+        top: 20px;
+        max-height: calc(100vh - 40px);
+        overflow-y: auto;
+      }
+    }
+
+    @media (min-width: 1280px) {
+      .editor-pane {
+        flex: 0 0 410px;
+      }
+    }
+
+    /* A4 Printable Sheet Container */
+    .a4-sheet {
+      width: 100%;
+      max-width: 210mm;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+
+    /* Right-Side Add Product Card */
+    .editor-card {
+      background: #ffffff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+
+    .form-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #4c1d95;
+      margin-bottom: 4px;
+    }
+
+    .form-input {
+      width: 100%;
+      border: 1px solid #d8b4fe;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 13px;
+      color: #1e1b4b;
+      background: #ffffff;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: #7c3aed;
+      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.18);
+    }
+
+    .form-input::placeholder {
+      color: #9ca3af;
+    }
+
+    .row-action-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 5px;
+      border: 1px solid transparent;
+      background: transparent;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .row-action-btn.edit {
+      color: #6d28d9;
+    }
+
+    .row-action-btn.edit:hover {
+      background: #ede9fe;
+    }
+
+    .row-action-btn.delete {
+      color: #dc2626;
+    }
+
+    .row-action-btn.delete:hover {
+      background: #fee2e2;
+    }
+
+    .row-editing td {
+      background-color: #fef3c7 !important;
+    }
+
+    /* =========================================
+       Official Brand Header Banner
+       ========================================= */
+    .lizz-banner {
+      position: relative;
+      background:
+        radial-gradient(ellipse 65% 85% at 88% 95%, rgba(234, 88, 12, 0.85) 0%, rgba(234, 88, 12, 0.25) 45%, transparent 72%),
+        radial-gradient(ellipse 55% 75% at 96% 18%, rgba(217, 70, 239, 0.65) 0%, transparent 65%),
+        linear-gradient(125deg, #1b0a3d 0%, #3b0764 42%, #701a75 78%, #a21caf 100%);
+      color: #ffffff;
+      padding: 28px 32px 24px;
+      overflow: hidden;
+    }
+
+    /* Subtle inner framing border matching official banner */
+    .lizz-banner-frame {
+      position: relative;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 8px;
+      padding: 22px 24px 20px;
+      z-index: 2;
+    }
+
+    .lizz-wordmark {
+      font-family: 'Oswald', 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 56px;
+      line-height: 0.92;
+      letter-spacing: 0.08em;
+      color: #ffffff;
+      text-shadow:
+        0 0 18px rgba(255, 255, 255, 0.55),
+        0 0 38px rgba(232, 121, 249, 0.45);
+      margin: 0;
+    }
+
+    .lizz-submark {
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.42em;
+      color: rgba(255, 255, 255, 0.96);
+      margin-top: 6px;
+      padding-left: 0.42em;
+      /* optical centering for wide tracking */
+    }
+
+    .tagline-highlight {
+      color: #f472b6;
+      text-shadow: 0 0 14px rgba(244, 114, 182, 0.35);
+    }
+
+    /* Brand Gradient Bar */
+    .brand-gradient-bar {
+      background: linear-gradient(90deg, #3b0764 0%, #6d28d9 40%, #a21caf 75%, #ea580c 100%);
+    }
+
+    /* =========================================
+       Table Styling
+       ========================================= */
+    .quote-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+      line-height: 1.4;
+    }
+
+    .quote-table thead th {
+      background: linear-gradient(90deg, #3b0764 0%, #581c87 65%, #701a75 100%);
+      color: #ffffff;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-size: 9.5px;
+      padding: 9px 8px;
+      border-bottom: 2px solid #ea580c;
+      text-align: left;
+    }
+
+    .quote-table tbody td {
+      padding: 7px 8px;
+      border-bottom: 1px solid #e9e5f5;
+      vertical-align: top;
+      color: #1f2937;
+    }
+
+    .quote-table tbody tr:nth-child(even) {
+      background-color: #faf8ff;
+    }
+
+    .quote-table tbody tr:hover {
+      background-color: #f3e8ff;
+    }
+
+    /* Floating Print Button (Small Screens Only) */
+    .floating-actions {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 50;
+      display: flex;
+      gap: 10px;
+    }
+
+    @media (min-width: 1024px) {
+      .floating-actions {
+        display: none;
+      }
+    }
+
+    .print-btn {
+      background: linear-gradient(135deg, #6d28d9 0%, #a21caf 55%, #ea580c 100%);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 9999px;
+      padding: 12px 22px;
+      font-weight: 600;
+      font-size: 14px;
+      box-shadow: 0 10px 25px rgba(162, 28, 175, 0.45);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .print-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(234, 88, 12, 0.45);
+    }
+
+    /* =========================================
+       Print Media Rules (Crisp A4 PDF Export)
+       ========================================= */
+    @page {
+      size: A4 portrait;
+      margin: 8mm;
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .workspace {
+        display: block !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+      }
+
+      .preview-pane {
+        width: 100% !important;
+      }
+
+      .a4-sheet {
+        max-width: 100% !important;
+        width: 100% !important;
+        margin: 0 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .lizz-banner,
+      .brand-gradient-bar,
+      .quote-table thead th,
+      .quote-table tbody tr:nth-child(even),
+      .total-bar,
+      .meta-box,
+      .terms-box {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .quote-table {
+        font-size: 10px;
+      }
+
+      .quote-table tbody td {
+        padding: 5.5px 7px;
+      }
+
+      .quote-table tr {
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+
+      .avoid-break {
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Floating Print / Save as PDF Button (Mobile / Small Screens Only, Hidden in Print) -->
+  <div class="floating-actions no-print lg:hidden">
+    <button type="button" onclick="window.print()" class="print-btn" aria-label="Print or Save Quotation as PDF">
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+        stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round"
+          d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+      </svg>
+      Print / Save as PDF
+    </button>
+  </div>
+
+  <!-- Split Workspace: Complete Quotation (Left) + Add Product Details Panel (Right) -->
+  <div class="workspace">
+
+    <!-- LEFT: Complete Quotation Preview (Printable A4 Sheet) -->
+    <div class="preview-pane">
+      <main class="a4-sheet">
+
+    <!-- 1. Official LIZZ Technologies Header Banner -->
+    <header class="lizz-banner">
+      <div class="lizz-banner-frame text-center">
+        <h1 class="lizz-wordmark">LIZZ</h1>
+        <div class="lizz-submark">TECHNOLOGIES</div>
+
+        <p class="mt-3 text-sm sm:text-base font-semibold tracking-tight text-white">
+          The Real-to-Virtual Bridge for <span class="tagline-highlight">AI Agents, Robots &amp; VR</span>
+        </p>
+
+        <!-- <p class="mt-1.5 text-[11px] sm:text-xs text-purple-100/90 max-w-xl mx-auto leading-relaxed">
+          One portal. Two realities. Humans into computers, computers onto the ground.
+          The complete metaverse — being built now.
+        </p> -->
+
+        <!-- Registration Number (Bottom Right)x
+        <div class="mt-3 sm:mt-0 sm:absolute sm:bottom-2.5 sm:right-3.5 text-center sm:text-right">
+          <span class="block text-[9px] uppercase tracking-wider text-purple-100/80 font-medium">Registration Number</span>
+          <span class="block text-[11px] font-bold tracking-wider text-white">36CEEPJ1029J1ZN</span>
+        </div> -->
+      </div>
+    </header>
+
+    <!-- Thin Brand Accent Stripe -->
+    <div class="brand-gradient-bar h-1.5 w-full"></div>
+
+    <!-- 2. Company Header Info Sub-Bar -->
+    <section
+      class="bg-purple-50/70 border-b border-purple-200 px-6 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-[11px] text-purple-950">
+      <div>
+        <div class="font-bold text-xs text-purple-900 uppercase tracking-wide">
+          LIZZ Technologies
+        </div>
+        <div class="text-slate-600 mt-0.5">
+          <span class="font-semibold text-purple-900">Address:</span> Jayanilayam, Venkataramanacolony, Mahabubnagar,
+          Telangana,
+          509001
+        </div>
+      </div>
+      <div class="sm:text-right text-slate-700 shrink-0">
+        <!-- <div><span class="font-semibold text-purple-900">Proprietor:</span> Tammali Bhanu Prakash</div>
+        <div class="mt-0.5"><span class="font-semibold text-purple-900">Phone / WhatsApp:</span> +91 9346145612</div> -->
+      </div>
+    </section>
+
+    <!-- Document Content Container -->
+    <div class="px-6 py-5 space-y-4">
+
+      <!-- 3. Two-Column Metadata Box -->
+      <section class="meta-box grid grid-cols-1 sm:grid-cols-2 gap-3 avoid-break">
+        <!-- Left: Quotation To -->
+        <div class="rounded-lg border border-purple-200 bg-white p-3.5 border-l-4 border-l-purple-900 shadow-sm">
+          <div class="text-[10px] font-bold uppercase tracking-widest text-fuchsia-800 mb-1.5">
+            Quotation To
+          </div>
+          <p id="display-to-title" class="text-xs font-bold text-slate-900 leading-snug">
+            The Principal,
+          </p>
+          <p id="display-to-address" class="text-xs text-slate-700 leading-snug mt-0.5 whitespace-pre-line">Railway Protection Force (RPF) Training Centre,
+Moula-Ali, Hyderabad, Telangana.</p>
+        </div>
+
+        <!-- Right: Quotation Details -->
+        <div class="rounded-lg border border-purple-200 bg-purple-50/40 p-3.5 border-l-4 border-l-orange-600 shadow-sm">
+          <div class="text-[10px] font-bold uppercase tracking-widest text-orange-700 mb-1.5">
+            Quotation Details
+          </div>
+          <dl class="grid grid-cols-2 gap-y-1 text-xs">
+            <dt class="font-semibold text-slate-600">Quotation No:</dt>
+            <dd id="display-quote-no" class="font-bold text-purple-950 text-right">lizz/2026/003</dd>
+
+            <dt class="font-semibold text-slate-600">Date:</dt>
+            <dd id="display-quote-date" class="font-medium text-slate-900 text-right">26/11/2026</dd>
+
+            <dt class="font-semibold text-slate-600">Valid Until:</dt>
+            <dd id="display-quote-valid" class="font-medium text-slate-900 text-right">27/12/2026</dd>
+          </dl>
+        </div>
+      </section>
+
+      <!-- 4. Title Bar -->
+      <div class="rounded-lg overflow-hidden border border-purple-200">
+        <div class="brand-gradient-bar px-4 py-2 flex items-center justify-between">
+          <h2 id="display-doc-title" class="text-xs sm:text-sm font-bold text-white uppercase tracking-wider">
+            Virtualab Budget Estimation
+          </h2>
+          <span id="display-doc-badge"
+            class="text-[10px] font-semibold uppercase tracking-wider bg-white/15 text-white px-2.5 py-0.5 rounded-full">
+            Official Estimate
+          </span>
+        </div>
+
+        <!-- 5. Line Items Table -->
+        <div class="overflow-x-auto">
+          <table class="quote-table">
+            <thead>
+              <tr>
+                <th class="w-[5%] text-center">S.No</th>
+                <th class="w-[18%]">Product Name</th>
+                <th class="w-[34%]">Brand / Specification</th>
+                <th class="w-[11%] text-center">Quantity</th>
+                <th class="w-[13%] text-right">Estimated Unit Price (₹)</th>
+                <th class="w-[13%] text-right">Total Estimation (₹)</th>
+                <th class="w-[6%] text-center no-print">Action</th>
+              </tr>
+            </thead>
+            <tbody id="items-body">
+              <tr class="no-print">
+                <td colspan="7" class="text-center py-8 text-slate-400 text-xs">
+                  No products added yet. Use the <span class="font-semibold text-purple-800">Add Product</span> panel on the right to start building your quotation.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 6. Total Cost Highlight Row -->
+        <div
+          class="total-bar brand-gradient-bar text-white px-5 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 avoid-break">
+          <div class="text-xs sm:text-sm font-bold uppercase tracking-wider">
+            Total Cost <span class="font-normal text-purple-100 text-[11px] normal-case">(auto-calculated from line items)</span>
+          </div>
+          <div id="display-grand-total" class="text-lg sm:text-xl font-extrabold tracking-tight tabular-nums">
+            ₹ 0
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtle Verification Disclaimer Note -->
+      <div
+        class="text-[10px] text-amber-800 bg-amber-50 border border-amber-200 rounded-md px-3 py-1.5 flex items-center gap-2 avoid-break">
+        <span class="font-bold uppercase tracking-wider text-amber-700 shrink-0">Note:</span>
+        <span>Prices shown above are estimated values and subject to final confirmation.</span>
+      </div>
+
+      <!-- 7. Terms & Conditions + Signatory Footer -->
+      <section class="grid grid-cols-1 md:grid-cols-12 gap-4 pt-1 avoid-break">
+        <!-- Terms & Conditions -->
+        <div class="terms-box md:col-span-7 rounded-lg border border-purple-200 bg-purple-50/40 p-4">
+          <h3
+            class="text-[11px] font-bold uppercase tracking-widest text-purple-950 border-b border-purple-200 pb-1.5 mb-2.5">
+            Terms &amp; Conditions
+          </h3>
+          <ol class="list-decimal list-inside space-y-1.5 text-[11px] text-slate-700 leading-relaxed">
+            <li><span class="font-semibold text-slate-900">Payment:</span> 50% advance along with confirmed order;
+              balance 50% upon delivery and testing.</li>
+            <li><span class="font-semibold text-slate-900">Delivery:</span> Within 1–2 working days from the date of
+              order confirmation.</li>
+            <li><span class="font-semibold text-slate-900">Quality Assurance:</span> 100% genuine and thoroughly tested
+              components assured.</li>
+            <li>The costs in this list are just for an idea; they are not the final cost.</li>
+            <li>There are no software related things discussed here.</li>
+          </ol>
+        </div>
+
+        <!-- Authorized Signatory Box -->
+        <div
+          class="md:col-span-5 rounded-lg border border-purple-200 bg-white p-4 flex flex-col justify-between text-right">
+          <div>
+            <div class="text-[11px] font-bold text-purple-950">
+              From LIZZ Technologies
+            </div>
+            <div class="text-[10px] text-slate-500 mt-0.5">
+              Reg. No: 36CEEPJ1029J1ZN
+            </div>
+          </div>
+
+          <div class="mt-10">
+            <div class="border-t border-purple-900/50 w-44 ml-auto mb-1.5"></div>
+            <div class="text-xs font-bold text-purple-950">Authorized Signatory</div>
+            <!-- <div class="text-[10px] text-slate-500">Tammali Bhanu Prakash</div> -->
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Bottom Brand Accent Bar -->
+    <footer class="brand-gradient-bar h-2 w-full"></footer>
+
+  </main>
+    </div>
+
+    <!-- RIGHT: Add Product Details Panel (Hidden in Print) -->
+    <aside class="editor-pane no-print" aria-label="Add Product Details Panel">
+      <div class="editor-card">
+        <!-- Panel Header -->
+        <div class="brand-gradient-bar px-5 py-3.5 flex items-center justify-between">
+          <div>
+            <h2 id="form-heading" class="text-sm font-bold text-white uppercase tracking-wider">
+              Add Product
+            </h2>
+            <p class="text-[11px] text-purple-100/90 mt-0.5">
+              Quickly add items to your quotation
+            </p>
+          </div>
+          <span id="item-count-badge"
+            class="text-[11px] font-bold bg-white/20 text-white px-2.5 py-1 rounded-full tabular-nums">
+            0 items
+          </span>
+        </div>
+
+        <!-- Product Entry Form -->
+        <form id="product-form" class="p-5 space-y-3.5" autocomplete="off">
+          <div>
+            <label for="input-name" class="form-label">Product Name <span class="text-red-500">*</span></label>
+            <input id="input-name" type="text" required placeholder="e.g., Desktop, VR Headset, Monitor"
+              class="form-input" />
+          </div>
+
+          <div>
+            <label for="input-spec" class="form-label">Brand / Specification</label>
+            <textarea id="input-spec" rows="3" placeholder="e.g., MSI, i7, RTX 5070, 1TB SSD"
+              class="form-input resize-y"></textarea>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="input-qty" class="form-label">Quantity <span class="text-red-500">*</span></label>
+              <input id="input-qty" type="number" required min="0.01" step="any" value="1"
+                class="form-input tabular-nums" />
+            </div>
+            <div>
+              <label for="input-unit" class="form-label">Unit <span class="text-slate-400 font-normal normal-case">(optional)</span></label>
+              <input id="input-unit" type="text" placeholder="e.g., pcs, rooms"
+                class="form-input" />
+            </div>
+          </div>
+
+          <div>
+            <label for="input-price" class="form-label">Estimated Unit Price (₹) <span class="text-red-500">*</span></label>
+            <input id="input-price" type="number" required min="0" step="any" placeholder="e.g., 50000"
+              class="form-input tabular-nums" />
+          </div>
+
+          <!-- Live Line Total Preview -->
+          <div class="rounded-lg bg-purple-50 border border-purple-200 px-3.5 py-2.5 flex items-center justify-between">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-purple-900">Line Total</span>
+            <span id="live-line-total" class="text-base font-extrabold text-purple-950 tabular-nums">₹ 0</span>
+          </div>
+
+          <!-- Primary Form Buttons -->
+          <div class="flex gap-2 pt-0.5">
+            <button id="submit-btn" type="submit"
+              class="flex-1 bg-gradient-to-r from-purple-800 via-fuchsia-700 to-orange-600 hover:from-purple-900 hover:via-fuchsia-800 hover:to-orange-700 text-white font-semibold text-sm py-2.5 px-4 rounded-lg shadow-md transition flex items-center justify-center gap-1.5 cursor-pointer">
+              <svg id="submit-icon-add" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+              </svg>
+              <span id="submit-btn-text">Add Product</span>
+            </button>
+            <button id="cancel-edit-btn" type="button"
+              class="hidden px-3.5 py-2.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-100 text-sm font-semibold transition cursor-pointer">
+              Cancel
+            </button>
+          </div>
+
+          <p class="text-[10px] text-slate-500 text-center">
+            Tip: Press <kbd class="px-1 py-0.5 rounded bg-slate-100 border border-slate-300 text-[9px] font-semibold">Enter</kbd> to add &amp; jump straight to the next item.
+          </p>
+
+          <!-- Status Feedback Toast -->
+          <div id="status-toast" role="status" aria-live="polite"
+            class="hidden items-center justify-between gap-2 rounded-lg px-3 py-2 text-xs font-medium bg-emerald-50 border border-emerald-200 text-emerald-800">
+            <span id="status-toast-msg"></span>
+            <button id="undo-btn" type="button"
+              class="hidden font-bold underline text-emerald-900 hover:text-emerald-700 shrink-0 cursor-pointer">
+              Undo
+            </button>
+          </div>
+        </form>
+
+        <!-- Running Grand Total Summary + Actions -->
+        <div class="border-t border-purple-100 bg-purple-50/50 px-5 py-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-600">Grand Total</span>
+            <span id="panel-grand-total" class="text-lg font-extrabold text-purple-950 tabular-nums">₹ 0</span>
+          </div>
+
+          <div class="flex gap-2">
+            <button type="button" onclick="window.print()"
+              class="flex-1 bg-purple-950 hover:bg-purple-900 text-white text-xs font-semibold py-2.5 px-3 rounded-lg transition flex items-center justify-center gap-1.5 cursor-pointer">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+              </svg>
+              Print / Save PDF
+            </button>
+            <button id="clear-all-btn" type="button"
+              class="px-3 py-2.5 rounded-lg border border-red-200 bg-white hover:bg-red-50 text-red-600 text-xs font-semibold transition cursor-pointer">
+              Clear All
+            </button>
+          </div>
+        </div>
+
+        <!-- Collapsible Quotation Header / Metadata Editor -->
+        <details class="border-t border-purple-100">
+          <summary
+            class="px-5 py-3 text-xs font-bold uppercase tracking-wider text-purple-900 cursor-pointer hover:bg-purple-50/70 select-none flex items-center justify-between">
+            <span>Quotation Details</span>
+            <span class="text-[10px] font-normal normal-case text-slate-500">Edit client &amp; ref no.</span>
+          </summary>
+          <div class="px-5 pb-5 pt-2 space-y-3 bg-white border-t border-purple-50">
+            <div>
+              <label for="meta-doc-title" class="form-label">Heading Title</label>
+              <input id="meta-doc-title" type="text" class="form-input" value="Virtualab Budget Estimation" />
+            </div>
+            <div>
+              <label for="meta-to-title" class="form-label">Quotation To (Line 1)</label>
+              <input id="meta-to-title" type="text" class="form-input" value="The Principal," />
+            </div>
+            <div>
+              <label for="meta-to-address" class="form-label">Client Address</label>
+              <textarea id="meta-to-address" rows="2" class="form-input resize-y">Railway Protection Force (RPF) Training Centre,
+Moula-Ali, Hyderabad, Telangana.</textarea>
+            </div>
+            <div class="grid grid-cols-1 gap-2.5">
+              <div>
+                <label for="meta-quote-no" class="form-label">Quotation No</label>
+                <input id="meta-quote-no" type="text" class="form-input" value="lizz/2026/003" />
+              </div>
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label for="meta-quote-date" class="form-label">Date</label>
+                  <input id="meta-quote-date" type="text" class="form-input" value="26/11/2026" />
+                </div>
+                <div>
+                  <label for="meta-quote-valid" class="form-label">Valid Until</label>
+                  <input id="meta-quote-valid" type="text" class="form-input" value="27/12/2026" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </aside>
+
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY_ITEMS = 'lizz_quotation_items_v1';
+      const STORAGE_KEY_META = 'lizz_quotation_meta_v1';
+
+      const defaultMeta = {
+        docTitle: 'Virtualab Budget Estimation',
+        toTitle: 'The Principal,',
+        toAddress: 'Railway Protection Force (RPF) Training Centre,\nMoula-Ali, Hyderabad, Telangana.',
+        quoteNo: 'lizz/2026/003',
+        quoteDate: '26/11/2026',
+        quoteValid: '27/12/2026'
+      };
+
+      let items = [];
+      let meta = Object.assign({}, defaultMeta);
+      let editingIndex = -1;
+      let lastRemoved = null;
+      let toastTimer = null;
+
+      // DOM References
+      const itemsBody = document.getElementById('items-body');
+      const displayGrandTotal = document.getElementById('display-grand-total');
+      const panelGrandTotal = document.getElementById('panel-grand-total');
+      const itemCountBadge = document.getElementById('item-count-badge');
+
+      const form = document.getElementById('product-form');
+      const formHeading = document.getElementById('form-heading');
+      const inputName = document.getElementById('input-name');
+      const inputSpec = document.getElementById('input-spec');
+      const inputQty = document.getElementById('input-qty');
+      const inputUnit = document.getElementById('input-unit');
+      const inputPrice = document.getElementById('input-price');
+      const liveLineTotal = document.getElementById('live-line-total');
+      const submitBtnText = document.getElementById('submit-btn-text');
+      const submitIconAdd = document.getElementById('submit-icon-add');
+      const cancelEditBtn = document.getElementById('cancel-edit-btn');
+      const clearAllBtn = document.getElementById('clear-all-btn');
+      const statusToast = document.getElementById('status-toast');
+      const statusToastMsg = document.getElementById('status-toast-msg');
+      const undoBtn = document.getElementById('undo-btn');
+
+      const metaInputs = {
+        docTitle: document.getElementById('meta-doc-title'),
+        toTitle: document.getElementById('meta-to-title'),
+        toAddress: document.getElementById('meta-to-address'),
+        quoteNo: document.getElementById('meta-quote-no'),
+        quoteDate: document.getElementById('meta-quote-date'),
+        quoteValid: document.getElementById('meta-quote-valid')
+      };
+
+      const metaDisplays = {
+        docTitle: document.getElementById('display-doc-title'),
+        toTitle: document.getElementById('display-to-title'),
+        toAddress: document.getElementById('display-to-address'),
+        quoteNo: document.getElementById('display-quote-no'),
+        quoteDate: document.getElementById('display-quote-date'),
+        quoteValid: document.getElementById('display-quote-valid')
+      };
+
+      function formatINR(value) {
+        const num = Number(value) || 0;
+        const hasDecimals = Math.abs(num % 1) > 0.0001;
+        return num.toLocaleString('en-IN', {
+          minimumFractionDigits: hasDecimals ? 2 : 0,
+          maximumFractionDigits: 2
+        });
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY_ITEMS, JSON.stringify(items));
+          localStorage.setItem(STORAGE_KEY_META, JSON.stringify(meta));
+        } catch (err) {
+          // Ignore storage quota/privacy errors
+        }
+      }
+
+      function loadState() {
+        try {
+          const savedItems = localStorage.getItem(STORAGE_KEY_ITEMS);
+          if (savedItems) {
+            const parsed = JSON.parse(savedItems);
+            if (Array.isArray(parsed)) {
+              items = parsed;
+            }
+          }
+          const savedMeta = localStorage.getItem(STORAGE_KEY_META);
+          if (savedMeta) {
+            const parsedMeta = JSON.parse(savedMeta);
+            if (parsedMeta && typeof parsedMeta === 'object') {
+              meta = Object.assign({}, defaultMeta, parsedMeta);
+            }
+          }
+        } catch (err) {
+          // Fallback to defaults
+        }
+      }
+
+      function showToast(message, showUndo) {
+        clearTimeout(toastTimer);
+        statusToastMsg.textContent = message;
+        undoBtn.classList.toggle('hidden', !showUndo);
+        statusToast.classList.remove('hidden');
+        statusToast.classList.add('flex');
+        toastTimer = setTimeout(function () {
+          statusToast.classList.add('hidden');
+          statusToast.classList.remove('flex');
+          lastRemoved = null;
+        }, showUndo ? 5000 : 2500);
+      }
+
+      function updateLiveLineTotal() {
+        const qty = parseFloat(inputQty.value);
+        const price = parseFloat(inputPrice.value);
+        const total = (isFinite(qty) && qty > 0 && isFinite(price) && price >= 0) ? qty * price : 0;
+        liveLineTotal.textContent = '₹ ' + formatINR(total);
+      }
+
+      function applyMetaToUI() {
+        Object.keys(metaInputs).forEach(function (key) {
+          metaInputs[key].value = meta[key];
+          metaDisplays[key].textContent = meta[key];
+        });
+        document.title = 'Quotation - LIZZ Technologies' + (meta.quoteNo ? ' (' + meta.quoteNo + ')' : '');
+      }
+
+      function resetFormMode() {
+        editingIndex = -1;
+        formHeading.textContent = 'Add Product';
+        submitBtnText.textContent = 'Add Product';
+        submitIconAdd.classList.remove('hidden');
+        cancelEditBtn.classList.add('hidden');
+        inputName.value = '';
+        inputSpec.value = '';
+        inputQty.value = '1';
+        inputUnit.value = '';
+        inputPrice.value = '';
+        updateLiveLineTotal();
+        renderItems();
+        inputName.focus();
+      }
+
+      function startEdit(index) {
+        const item = items[index];
+        if (!item) return;
+        editingIndex = index;
+        formHeading.textContent = 'Edit Product #' + (index + 1);
+        submitBtnText.textContent = 'Update Product';
+        submitIconAdd.classList.add('hidden');
+        cancelEditBtn.classList.remove('hidden');
+
+        inputName.value = item.name || '';
+        inputSpec.value = item.spec || '';
+        inputQty.value = item.qty;
+        inputUnit.value = item.unit || '';
+        inputPrice.value = item.unitPrice;
+        updateLiveLineTotal();
+        renderItems();
+        inputName.focus();
+        inputName.select();
+      }
+
+      function deleteItem(index) {
+        const removed = items.splice(index, 1)[0];
+        if (!removed) return;
+        lastRemoved = { item: removed, index: index };
+
+        if (editingIndex === index) {
+          resetFormMode();
+        } else if (editingIndex > index) {
+          editingIndex -= 1;
+        }
+
+        saveState();
+        renderItems();
+        showToast('Removed "' + removed.name + '"', true);
+      }
+
+      function createSvgIcon(pathD) {
+        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svg.setAttribute('class', 'w-3.5 h-3.5');
+        svg.setAttribute('fill', 'none');
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('stroke', 'currentColor');
+        svg.setAttribute('stroke-width', '2');
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('stroke-linecap', 'round');
+        path.setAttribute('stroke-linejoin', 'round');
+        path.setAttribute('d', pathD);
+        svg.appendChild(path);
+        return svg;
+      }
+
+      function renderItems() {
+        itemsBody.innerHTML = '';
+        let grandTotal = 0;
+
+        if (items.length === 0) {
+          const emptyRow = document.createElement('tr');
+          emptyRow.className = 'no-print';
+          const td = document.createElement('td');
+          td.colSpan = 7;
+          td.className = 'text-center py-8 text-slate-400 text-xs';
+          td.innerHTML = 'No products added yet. Use the <span class="font-semibold text-purple-800">Add Product</span> panel on the right to start building your quotation.';
+          emptyRow.appendChild(td);
+          itemsBody.appendChild(emptyRow);
+        } else {
+          items.forEach(function (item, idx) {
+            const lineTotal = (Number(item.qty) || 0) * (Number(item.unitPrice) || 0);
+            grandTotal += lineTotal;
+
+            const tr = document.createElement('tr');
+            if (idx === editingIndex) {
+              tr.className = 'row-editing';
+            }
+
+            const tdSno = document.createElement('td');
+            tdSno.className = 'text-center font-semibold text-purple-900';
+            tdSno.textContent = String(idx + 1);
+
+            const tdName = document.createElement('td');
+            tdName.className = 'font-semibold text-slate-900';
+            tdName.textContent = item.name;
+
+            const tdSpec = document.createElement('td');
+            tdSpec.className = 'whitespace-pre-line';
+            tdSpec.textContent = item.spec || '—';
+
+            const tdQty = document.createElement('td');
+            tdQty.className = 'text-center font-medium whitespace-nowrap';
+            tdQty.textContent = item.unit ? (item.qty + ' ' + item.unit) : String(item.qty);
+
+            const tdUnitPrice = document.createElement('td');
+            tdUnitPrice.className = 'text-right tabular-nums';
+            tdUnitPrice.textContent = formatINR(item.unitPrice);
+
+            const tdLineTotal = document.createElement('td');
+            tdLineTotal.className = 'text-right font-semibold tabular-nums text-purple-950';
+            tdLineTotal.textContent = formatINR(lineTotal);
+
+            const tdActions = document.createElement('td');
+            tdActions.className = 'text-center whitespace-nowrap no-print';
+
+            const editBtn = document.createElement('button');
+            editBtn.type = 'button';
+            editBtn.className = 'row-action-btn edit';
+            editBtn.title = 'Edit product';
+            editBtn.setAttribute('aria-label', 'Edit ' + item.name);
+            editBtn.appendChild(createSvgIcon('M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z'));
+            editBtn.addEventListener('click', function () {
+              startEdit(idx);
+            });
+
+            const deleteBtn = document.createElement('button');
+            deleteBtn.type = 'button';
+            deleteBtn.className = 'row-action-btn delete';
+            deleteBtn.title = 'Remove product';
+            deleteBtn.setAttribute('aria-label', 'Remove ' + item.name);
+            deleteBtn.appendChild(createSvgIcon('M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16'));
+            deleteBtn.addEventListener('click', function () {
+              deleteItem(idx);
+            });
+
+            tdActions.appendChild(editBtn);
+            tdActions.appendChild(deleteBtn);
+
+            tr.appendChild(tdSno);
+            tr.appendChild(tdName);
+            tr.appendChild(tdSpec);
+            tr.appendChild(tdQty);
+            tr.appendChild(tdUnitPrice);
+            tr.appendChild(tdLineTotal);
+            tr.appendChild(tdActions);
+            itemsBody.appendChild(tr);
+          });
+        }
+
+        const formattedGrandTotal = '₹ ' + formatINR(grandTotal);
+        displayGrandTotal.textContent = formattedGrandTotal;
+        panelGrandTotal.textContent = formattedGrandTotal;
+        itemCountBadge.textContent = items.length + (items.length === 1 ? ' item' : ' items');
+      }
+
+      // Event Listeners
+      inputQty.addEventListener('input', updateLiveLineTotal);
+      inputPrice.addEventListener('input', updateLiveLineTotal);
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const name = inputName.value.trim();
+        const spec = inputSpec.value.trim();
+        const qty = parseFloat(inputQty.value);
+        const unit = inputUnit.value.trim();
+        const unitPrice = parseFloat(inputPrice.value);
+
+        if (!name || !isFinite(qty) || qty <= 0 || !isFinite(unitPrice) || unitPrice < 0) {
+          return;
+        }
+
+        const entry = {
+          name: name,
+          spec: spec,
+          qty: qty,
+          unit: unit,
+          unitPrice: unitPrice
+        };
+
+        if (editingIndex >= 0) {
+          items[editingIndex] = entry;
+          saveState();
+          resetFormMode();
+          showToast('Updated "' + entry.name + '"', false);
+        } else {
+          items.push(entry);
+          saveState();
+          resetFormMode();
+          showToast('Added "' + entry.name + '"', false);
+        }
+      });
+
+      cancelEditBtn.addEventListener('click', resetFormMode);
+
+      undoBtn.addEventListener('click', function () {
+        if (!lastRemoved) return;
+        items.splice(lastRemoved.index, 0, lastRemoved.item);
+        const restoredName = lastRemoved.item.name;
+        lastRemoved = null;
+        saveState();
+        renderItems();
+        showToast('Restored "' + restoredName + '"', false);
+      });
+
+      clearAllBtn.addEventListener('click', function () {
+        if (items.length === 0) return;
+        if (!confirm('Remove all ' + items.length + ' products from this quotation?')) return;
+        items = [];
+        lastRemoved = null;
+        saveState();
+        resetFormMode();
+        showToast('Cleared all products', false);
+      });
+
+      Object.keys(metaInputs).forEach(function (key) {
+        metaInputs[key].addEventListener('input', function () {
+          meta[key] = metaInputs[key].value;
+          metaDisplays[key].textContent = meta[key];
+          if (key === 'quoteNo') {
+            document.title = 'Quotation - LIZZ Technologies' + (meta.quoteNo ? ' (' + meta.quoteNo + ')' : '');
+          }
+          saveState();
+        });
+      });
+
+      // Initialize
+      loadState();
+      applyMetaToUI();
+      renderItems();
+      updateLiveLineTotal();
+    })();
+  </script>
+
+</body>
+
+</html>
